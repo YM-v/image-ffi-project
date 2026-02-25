@@ -1,0 +1,7 @@
+[workspace]
+resolver = "3"
+members = ["blur-plugin", "image-processor", "mirror-plugin"]
+
+[workspace.dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }

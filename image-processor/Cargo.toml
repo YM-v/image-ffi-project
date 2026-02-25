@@ -1,0 +1,10 @@
+[package]
+name = "image-processor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+image = "0.25"
+libloading = "0.9"
