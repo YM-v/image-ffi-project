@@ -54,11 +54,13 @@ The name of the library containing the plugin is formed from the specified plugi
 - Windows: `<NAME>.dll`
 
 If the output file name is not specified, it will be generated automatically from the input file name by
-adding the string `.processed` to the input file name.
+adding the string `.processed.png` to the input file name.
 
 Examples:
 - `image.png` => `image.processed.png`
 - `/home/user/Pictures/Photo.png` => `/home/user/Pictures/Phone.processed.png`
+
+The program's output is saved in PNG format.
 
 #### blur-plugin
 

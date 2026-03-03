@@ -7,7 +7,7 @@ use std::{
 
 use anyhow::{Context, anyhow};
 use clap::Parser;
-use image::{ImageReader, RgbaImage};
+use image::{ImageFormat, ImageReader, RgbaImage};
 use libloading::Library;
 
 #[derive(Debug, clap::Parser)]
@@ -51,9 +51,6 @@ fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
 
     let input = ImageReader::open(&cli.input).context("Failed to open input image file")?;
-    let input_format = input
-        .format()
-        .ok_or(anyhow!("Failed to determine input image file format"))?;
 
     let output = match cli.output {
         Some(output) => output,
@@ -91,7 +88,7 @@ fn main() -> anyhow::Result<()> {
         .context("Failed to process image")?;
 
     image
-        .write_to(&mut output, input_format)
+        .write_to(&mut output, ImageFormat::Png)
         .context("Failed to write image to output file")
 }
 
@@ -101,12 +98,7 @@ fn get_output_from_input(input: &Path) -> anyhow::Result<PathBuf> {
         .ok_or(anyhow!("input file name cannot be determined"))?
         .to_os_string();
 
-    filename.push(".processed");
-
-    if let Some(extension) = input.extension() {
-        filename.push(".");
-        filename.push(extension);
-    }
+    filename.push(".processed.png");
 
     Ok(input.with_file_name(filename))
 }
