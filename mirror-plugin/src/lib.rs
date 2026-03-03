@@ -116,7 +116,7 @@ impl<'a> Iterator for ParamsIter<'a> {
     }
 }
 
-unsafe fn flip_h(width: usize, height: usize, rgba_data: *mut u8) {
+unsafe fn flip_v(width: usize, height: usize, rgba_data: *mut u8) {
     unsafe {
         let mut p = rgba_data;
         let mut q = rgba_data.add(4 * width * (height - 1));
@@ -131,10 +131,10 @@ unsafe fn flip_h(width: usize, height: usize, rgba_data: *mut u8) {
     }
 }
 
-unsafe fn flip_v(width: usize, height: usize, rgba_data: *mut u8) {
+unsafe fn flip_h(width: usize, height: usize, rgba_data: *mut u8) {
     unsafe {
-        for col in 0..height {
-            let mut p = rgba_data.add(4 * width * col);
+        for row in 0..height {
+            let mut p = rgba_data.add(4 * width * row);
             let mut q = p.add(4 * (width - 1));
             while p < q {
                 std::ptr::swap(p, q);
@@ -179,7 +179,7 @@ mod tests {
     ];
 
     #[rustfmt::skip]
-    const DATA_1_FLIP_H: [u8; 4 * 3 * 5] = [
+    const DATA_1_FLIP_V: [u8; 4 * 3 * 5] = [
         48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
         36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
         24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
@@ -188,7 +188,7 @@ mod tests {
     ];
 
     #[rustfmt::skip]
-    const DATA_1_FLIP_V: [u8; 4 * 3 * 5] = [
+    const DATA_1_FLIP_H: [u8; 4 * 3 * 5] = [
          8,  9, 10, 11,  4,  5,  6,  7,  0,  1,  2,  3,
         20, 21, 22, 23, 16, 17, 18, 19, 12, 13, 14, 15,
         32, 33, 34, 35, 28, 29, 30, 31, 24, 25, 26, 27,
@@ -239,7 +239,7 @@ mod tests {
     ];
 
     #[rustfmt::skip]
-    const DATA_2_FLIP_H: [u8; 4 * 4 * 6] = [
+    const DATA_2_FLIP_V: [u8; 4 * 4 * 6] = [
         80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
         64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79,
         48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
@@ -249,7 +249,7 @@ mod tests {
     ];
 
     #[rustfmt::skip]
-    const DATA_2_FLIP_V: [u8; 4 * 4 * 6] = [
+    const DATA_2_FLIP_H: [u8; 4 * 4 * 6] = [
         12, 13, 14, 15,  8,  9, 10, 11,  4,  5,  6,  7,  0,  1,  2,  3,
         28, 29, 30, 31, 24, 25, 26, 27, 20, 21, 22, 23, 16, 17, 18, 19,
         44, 45, 46, 47, 40, 41, 42, 43, 36, 37, 38, 39, 32, 33, 34, 35,
